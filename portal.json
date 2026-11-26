@@ -72,6 +72,15 @@
       ]
     },
     {
+      "title": "Community gallery",
+      "pages": [
+        {
+          "title": "Gallery tag catalog",
+          "path": "community/tags.md"
+        }
+      ]
+    },
+    {
       "title": "Recipes",
       "pages": [
         {
