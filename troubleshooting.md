@@ -15,6 +15,7 @@ Use a disposable deck and a matching supported Desktop/client pair. Test applet 
 | Applet stays blank or shows an old value | Handle either message order; register before requesting state; check the variable name and browser console; reload the applet or reopen the client deck |
 | Applet displays zero as missing | Use a null/missing check rather than `if (value)` |
 | Applet button does nothing | Enable interaction, bind the exact event, configure the action, and test on the client |
+| Applet network request or embedded website fails | Check [network and framing requirements](applets/reference.md#network-requests-and-embedded-pages), client/browser versions, CORS preflights, and the server's Range response; Android iframe workarounds are retired in the updated client |
 | A held input gets stuck | Pair start/release events, handle pointer cancellation/focus loss, and update both MATRIC Desktop and the client |
 | Plugin import fails | Select the parent containing complete `.sdPlugin` folders and read the package diagnostic; verify the supported Windows entry point/runtime |
 | Plugin backend is registered but action does nothing | Check the external app/service, selected controller and saved binding; try a simple action with Elgato Stream Deck or StreamDock closed |

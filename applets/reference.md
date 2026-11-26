@@ -10,6 +10,16 @@ Use responsive CSS, pointer events and browser APIs supported by your target cli
 
 See [Size and lay out an applet](layout.md) for container dimensions, aspect ratios, scaling, scrolling and a responsive HTML example. MATRIC fits the iframe to the control; your code is responsible for fitting its contents.
 
+### Network requests and embedded pages
+
+Applet requests follow the client's normal embedded-browser rules. Prefer relative URLs for files installed with the applet. An external service must allow the applet's origin through CORS when JavaScript reads its responses. If a request requires an OPTIONS preflight, that service must allow the requested method and headers. For cross-origin JavaScript access to `Content-Range` or `Accept-Ranges`, the service must also expose those response headers with `Access-Control-Expose-Headers`.
+
+For partial downloads, the server must support HTTP Range requests. Check the returned status and bytes: a successful partial response uses `206 Partial Content` and `Content-Range`; a server can instead ignore Range and return the full resource with `200`, or reject an unsatisfiable range with `416`. Test a nonzero byte offset as well as the first chunk. Browser policies, including mixed-content restrictions, still apply.
+
+Embedded websites must permit framing through their `X-Frame-Options` and Content Security Policy, including `frame-ancestors`. MATRIC does not override these restrictions or manufacture CORS approval. Configure a service you control to allow the intended use, or use a supported API instead of embedding its website.
+
+**Android compatibility change in 2.0.46 (118):** the Android-only **IFRAME workarounds** option is retired. Saved values no longer enable it. Android uses native WebView networking, consistent with the normal browser-policy behavior on Windows, macOS and iOS. Older Android releases can behave differently; include the exact client version when reporting a networking problem.
+
 ## Manifest
 
 | Field | Purpose |
