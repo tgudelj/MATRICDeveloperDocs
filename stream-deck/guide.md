@@ -148,6 +148,10 @@ A Property Inspector is the plugin's configuration UI. Keep durable settings in 
 
 Action settings belong to a **saved action occurrence**, not merely an action UUID. Global settings are shared by that plugin across the MATRIC server. Plugin API writes persist immediately; closing the inspector, Undo and deck Discard do not roll them back. Configure requires a saved binding.
 
+Starting with MATRIC Desktop **2.9.29**, an occurrence in a loaded deck uses the same action context for its Property Inspector and live input. This also supports plugins that process edits through `sendToPlugin`, keep a context-local cache and call `setSettings` from their backend. Closing the inspector leaves the live action available with its updated settings; a separate deck Save or backend restart is not required. Inspectors without an explicit Save button can use this immediate-persistence workflow.
+
+An inspector opened before the deck is loaded starts on the editor preview device. Loading the deck moves that occurrence to its execution device; the last client leaving moves an open inspector back to preview. These device transitions send `willDisappear` followed by `willAppear` with current saved settings while preserving the inspector registration and action context. Closing one inspector does not close another inspector attached to the live occurrence. Context identifiers remain temporary and must not be stored as durable settings.
+
 For files that should travel with a deck, use `setResources` with a complete key-to-absolute-file-path map. MATRIC snapshots those files into the deck; `getResources` and event payloads return resolved server-local paths. Replacing the map with `{}` clears its references. Merely storing a path in settings does not capture the file.
 
 MATRIC copying, Save As and `.deck` export preserve referenced managed resources with independent identities. Plugin binaries, global settings and external application installations are not included. Install matching dependencies on the receiving PC and configure credentials there.

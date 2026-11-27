@@ -23,6 +23,12 @@ Stream Deck support remains experimental. Successful import, backend registratio
 
 When submitting a test result, include the example version or commit, MATRIC Desktop/client versions, operating system, tested action and outcome. Distinguish browser-message tests from actual device and Windows action tests. See [Contributing](CONTRIBUTING.md) to reproduce the automated checks.
 
+## Property Inspector settings regression
+
+On 27 November 2026, MATRIC Desktop 2.9.29 corrected configuration targeting for loaded-deck actions. A controlled backend caches settings by action context, accepts direct `sendToPlugin` edits and persists them through `setSettings`; button execution deliberately uses its cache rather than the input event's settings. The regression fails against the preceding build because configuration and input target different contexts. With the correction, edits persist without an explicit Save button, closing the inspector preserves the live action, and the next press executes the updated cache in the same backend process. Two inspectors, client departure and deck reactivation are also covered using isolated decks and real loopback WebSockets.
+
+The Release x64 solution build completed both frontend builds. The protocol, execution, host-event, input-dispatch, resource and appearance suites passed 644 assertions in total; the native CEF inspector suite passed another 391 assertions covering configuration, isolation, window teardown and editor reloads. The mandatory core gate passed all 92 editor/browser checks plus native create/save/reopen, independent Save As, export/reimport, embedding and resource workflows. These checks do not exercise Mouse Simulator playback or certify other third-party plugin behavior. Stream Deck compatibility remains experimental; no production deployment was performed.
+
 ## Windows plugin regression checks for MATRIC 2.9.19
 
 On 13 November 2026, the Windows native harness exercised unchanged Counter 1.0.1 and System Information 1.0.0 release binaries with isolated deck/plugin collections. It checked Counter keypad/encoder input, independent settings, saved-deck writes and backend restart, and System Information live CPU/RAM/uptime/OS titles. Counter's native CEF inspector rendered its step input, saved an edited value and retained it after a separate-process restart. Original source package files were unchanged.
