@@ -17,6 +17,7 @@ Start with [Extend MATRIC](index.md) to choose the right extension path.
 | Display external data in an applet | [Live status recipe](recipes/live-status.md) |
 | Share an extension or solve a problem | [Sharing and troubleshooting](troubleshooting.md) |
 | Read existing community gallery tags | [Gallery tag catalog](community/tags.md) |
+| Moderate tags across gallery decks | [Tag manager](community/tag-management.md) |
 | Add an optional YouTube demo to a gallery deck | [Optional deck videos](community/videos.md) |
 | Upload or replace gallery screenshots | [Gallery screenshots](community/screenshots.md) |
 | Define PNG or SVG window holes in the WPF development client | [Windows cutouts (development preview)](decks/windows-cutouts.md) |

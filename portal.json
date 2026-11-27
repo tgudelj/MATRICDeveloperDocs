@@ -79,6 +79,10 @@
           "path": "community/tags.md"
         },
         {
+          "title": "Tag manager",
+          "path": "community/tag-management.md"
+        },
+        {
           "title": "Optional deck videos",
           "path": "community/videos.md"
         },

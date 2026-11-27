@@ -6,8 +6,10 @@ watch URL, playlist or parameters. The web gallery's Edit Deck form can replace
 or clear it. Video edits follow the normal review process.
 
 The video appears after the screenshots on the deck's details page in the web and
-desktop galleries. Selecting its tile opens a player without autoplay. Closing the
-player or leaving the deck stops playback. Screenshots remain the deck cover and
+desktop galleries. Selecting its tile opens the fullscreen screenshot viewer at
+the video, after the screenshots. Previous/next controls navigate through both
+screenshots and video, without autoplay. Moving to a screenshot, closing the
+viewer or leaving the deck stops playback. Screenshots remain the deck cover and
 normal browsing previews. Open on YouTube is available if embedding is blocked.
 
 For clients using the gallery API, `POST /decks` and owner/admin `PATCH /decks/ID`

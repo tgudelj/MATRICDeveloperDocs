@@ -1,5 +1,8 @@
 # Community gallery tag catalog
 
+For administrator-only rename, delete and duplicate-safe merge operations, see
+[the tag manager](tag-management.md). The public catalog below remains unchanged.
+
 Use the public HTTPS endpoint to suggest existing tags when someone shares a deck:
 
 ```sh
