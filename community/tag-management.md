@@ -6,11 +6,19 @@ every approval state. Search and sorting apply to the entire catalog, including
 rows outside the current table page.
 
 Use the row actions to rename a tag everywhere, delete it from all decks, or merge
-it into another existing tag. The side panel shows which tag is removed and which
+it into another existing tag. Options open beside the clicked icon, including
+when the page is scrolled. Keyboard activation opens them beside the button;
+Escape or the close button dismisses them. The popup shows which tag is removed and which
 tag survives. A merge preview reports affected decks, overlap and the final usage
 count. Review it before confirming. A deck which already has both tags retains
 one destination tag. Deck content, ownership, ratings, downloads, timestamps and
 approval status remain unchanged.
+
+Use **Delete unused tags** above the table to remove every tag with no deck
+associations, including tags outside the current search. Review the confirmation
+and choose **Delete all unused tags**. Tags used by any deck are kept, including
+tags added to a deck since the list was loaded. The result reports the actual
+number removed and refreshes the catalog. Cleanup does not require downtime.
 
 The existing **Admin** role is required. Ordinary members cannot access these
 operations, even on their own decks. This does not change the public
@@ -25,6 +33,7 @@ public sharing screens.
 | Method | Route | Result |
 | --- | --- | --- |
 | GET | `/admin/tags` | `{data:[{id,name,deck_count,revision}]}`; complete catalog without pagination. |
+| POST | `/admin/tags/delete-unused` | No body; returns `{deleted_tags:N}` after removing all currently unused tags. |
 | PATCH | `/admin/tags/ID` | JSON `{name,expected_revision}`; returns `{data:tag}`. |
 | DELETE | `/admin/tags/ID` | JSON `{expected_revision}`; returns `{affected_decks:N}`. |
 | GET | `/admin/tags/SOURCE/merge-preview?target_id=DESTINATION` | `{data:preview}` for two existing, distinct tags. |
