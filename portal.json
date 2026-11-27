@@ -77,6 +77,14 @@
         {
           "title": "Gallery tag catalog",
           "path": "community/tags.md"
+        },
+        {
+          "title": "Optional deck videos",
+          "path": "community/videos.md"
+        },
+        {
+          "title": "Gallery screenshots",
+          "path": "community/screenshots.md"
         }
       ]
     },
