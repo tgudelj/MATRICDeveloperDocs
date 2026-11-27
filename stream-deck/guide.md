@@ -1,6 +1,6 @@
 # Stream Deck plugin compatibility
 
-**Experimental:** MATRIC hosts a supported subset of the Stream Deck plugin protocol. Use it to reuse plugin actions or build a plugin backend for desktop work. Test each plugin version and action with your target clients and external applications.
+MATRIC hosts a supported subset of the Stream Deck plugin protocol. Use it to reuse plugin actions or build a plugin backend for desktop work. Test each plugin version and action with your target clients and external applications.
 
 For a custom interface drawn inside a deck, start with an [applet](../applets/quickstart.md). A Stream Deck plugin instead receives logical control events and can send supported appearance updates back through MATRIC.
 
@@ -36,7 +36,7 @@ Downloads use HTTPS with restricted GitHub redirect hosts, a three-minute deadli
 
 ## Windows OpenAction plugins
 
-MATRIC Desktop 2.9.19 also hosts Windows **[OpenAction](https://openaction.amankhanna.me/) action plugins**, using the same plugin manager and experimental compatibility boundary. Linux actions and device-provider plugins are excluded. An OpenAction package must provide a Windows x64 entry point; packages for another operating system alone cannot run. Extract ordinary `.zip` distributions into their complete `.sdPlugin` folders before using the folder import workflow. A `.streamDeckPlugin` archive uses the package workflow above.
+MATRIC Desktop 2.9.19 also hosts Windows **[OpenAction](https://openaction.amankhanna.me/) action plugins**, using the same plugin manager and documented compatibility boundary. Linux actions and device-provider plugins are excluded. An OpenAction package must provide a Windows x64 entry point; packages for another operating system alone cannot run. Extract ordinary `.zip` distributions into their complete `.sdPlugin` folders before using the folder import workflow. A `.streamDeckPlugin` archive uses the package workflow above.
 
 OpenAction manifests may omit Elgato's `SDKVersion` and derive their plugin identity from the `.sdPlugin` folder. An explicitly declared SDK version must still be supported. `CodePaths["x86_64-pc-windows-msvc"]` takes precedence over `CodePathWin` and `CodePath`. The Windows OS minimum is optional; `MinimumVersion`, or OpenAction's `Version` when it is absent, is enforced when supplied. Plugin versions may include Semantic Versioning prerelease and build identifiers, with a maximum length of 128 characters.
 

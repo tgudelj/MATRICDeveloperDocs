@@ -1,6 +1,6 @@
 # Plugin touch strip and rotary source
 
-This is the self-contained built-in MATRIC applet for one plugin encoder channel. The display, taps, rotary and center button share a single saved plugin action. Support is **experimental**.
+This is the self-contained built-in MATRIC applet for one plugin encoder channel. The display, taps, rotary and center button share a single saved plugin action.
 
 Use a Desktop/client build that includes the combined encoder integration. Keep `AppletId: matric-plugin-encoder`; changing the ID disables the built-in routing. The original 2.9.19 installer may not include this integration.
 

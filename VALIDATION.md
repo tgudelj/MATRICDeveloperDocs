@@ -17,7 +17,7 @@ The starter browser checks ran in a Chromium-based browser on macOS. They cover 
 
 The Windows OpenAction checks below cover only the named plugin releases. Live Windows/device walkthroughs have not been completed for the UDP and applet examples. Verify authorization, actual device display, Text action execution, `.mapl` installation and plugin execution on the supported MATRIC/client versions you target. Also test touch usability and sharing dependencies on the destination PC.
 
-Stream Deck support remains experimental. Successful import, backend registration or configuration does not establish compatibility for every action or external application.
+Stream Deck support follows the documented compatibility scope. Successful import, backend registration or configuration does not establish compatibility for every action or external application.
 
 ## Record future results
 
@@ -27,7 +27,7 @@ When submitting a test result, include the example version or commit, MATRIC Des
 
 On 27 November 2026, MATRIC Desktop 2.9.29 corrected configuration targeting for loaded-deck actions. A controlled backend caches settings by action context, accepts direct `sendToPlugin` edits and persists them through `setSettings`; button execution deliberately uses its cache rather than the input event's settings. The regression fails against the preceding build because configuration and input target different contexts. With the correction, edits persist without an explicit Save button, closing the inspector preserves the live action, and the next press executes the updated cache in the same backend process. Two inspectors, client departure and deck reactivation are also covered using isolated decks and real loopback WebSockets.
 
-The Release x64 solution build completed both frontend builds. The protocol, execution, host-event, input-dispatch, resource and appearance suites passed 644 assertions in total; the native CEF inspector suite passed another 391 assertions covering configuration, isolation, window teardown and editor reloads. The mandatory core gate passed all 92 editor/browser checks plus native create/save/reopen, independent Save As, export/reimport, embedding and resource workflows. These checks do not exercise Mouse Simulator playback or certify other third-party plugin behavior. Stream Deck compatibility remains experimental; no production deployment was performed.
+The Release x64 solution build completed both frontend builds. The protocol, execution, host-event, input-dispatch, resource and appearance suites passed 644 assertions in total; the native CEF inspector suite passed another 391 assertions covering configuration, isolation, window teardown and editor reloads. The mandatory core gate passed all 92 editor/browser checks plus native create/save/reopen, independent Save As, export/reimport, embedding and resource workflows. These checks do not exercise Mouse Simulator playback or certify other third-party plugin behavior. Stream Deck compatibility remains limited to the documented scope; no production deployment was performed.
 
 ## Windows plugin regression checks for MATRIC 2.9.19
 
@@ -72,7 +72,7 @@ Browser checks exercise real pointer rotation, held rotation, wheel/keyboard inp
 
 An unchanged Volume Controller **1.4.260325** Windows package imported and registered from an isolated copy. Native rotation changed master volume, the center changed mute, and generated 128 × 128 images reached the client feedback path. With **Show title** disabled, the source image contained a percentage when unmuted and an `X` when muted. Another independent instance refreshed after volume/mute changes in that configuration. Original Windows volume/mute settings were restored. This is plugin behavior, not a general protocol synchronization guarantee. A native Volume Controller tap/hold response remains unverified; those wire events were checked with the controlled backend.
 
-The Release|x64 solution build and mandatory editor/persistence gate passed, together with OpenAction, execution, appearance, dispatch, catalog and browser regressions. These checks do not establish live phone/tablet display, every plugin's touch behavior, authenticated Discord behavior or a third-party plugin-owned general settings GUI. Stream Deck support remains experimental and its remaining exclusions still apply.
+The Release|x64 solution build and mandatory editor/persistence gate passed, together with OpenAction, execution, appearance, dispatch, catalog and browser regressions. These checks do not establish live phone/tablet display, every plugin's touch behavior, authenticated Discord behavior or a third-party plugin-owned general settings GUI. The documented Stream Deck compatibility exclusions still apply.
 
 ## Custom encoder layouts
 
@@ -82,7 +82,7 @@ The custom-layout suite passed **49 checks**. A separate OpenAction backend fixt
 
 **11 browser tests** passed through the actual combined applet. They rendered captured scenes from the unchanged vendor backend and OpenAction fixture and covered more than eight items, background layering, text fade without erasing lower layers, artwork, saved-deck resource refresh, proportions, rotation and touch input. Rendered vendor image and meter scenes were visually inspected. These are Windows browser checks, not physical phone/tablet certification.
 
-The unchanged Volume Controller regression passed **75 checks**, including generated images, input/output endpoint lists, shared combined input/display behavior, independent-instance refresh and restoration of original Windows volume/mute. Its image-based `Knob` path remains separate from JSON layouts. The shared appearance suite passed **55 assertions**. The Release|x64 solution build and mandatory core editor/persistence gate also passed. Plugin support remains experimental; the remaining exclusions in the [compatibility guide](stream-deck/guide.md#know-the-compatibility-boundary) still apply.
+The unchanged Volume Controller regression passed **75 checks**, including generated images, input/output endpoint lists, shared combined input/display behavior, independent-instance refresh and restoration of original Windows volume/mute. Its image-based `Knob` path remains separate from JSON layouts. The shared appearance suite passed **55 assertions**. The Release|x64 solution build and mandatory core editor/persistence gate also passed. The remaining exclusions in the [compatibility guide](stream-deck/guide.md#know-the-compatibility-boundary) still apply.
 
 ## HTTP response publication checks
 

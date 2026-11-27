@@ -6,7 +6,7 @@ Use an issue or pull request to suggest a correction, improve an explanation or 
 
 Explain the public messages, files and setup steps. Keep quickstarts short and put optional fields and edge cases in the references. Use the names people see in MATRIC. Avoid implementation terminology and links to source code outside the public projects referenced here.
 
-Update prose and examples together. State compatibility limits beside the feature they affect. Keep Stream Deck support labeled experimental and preserve its documented exclusions.
+Update prose and examples together. State compatibility limits beside the feature they affect. Describe Stream Deck support without an experimental label and preserve its documented exclusions.
 
 When changing applet layouts, test wide, square and tall containers, long content, padding, interaction and resize/resume behavior. A fitted preview does not prove that touch controls remain readable or usable on a phone.
 

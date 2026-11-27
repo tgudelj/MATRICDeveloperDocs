@@ -29,7 +29,7 @@ Use a disposable deck and a matching supported Desktop/client pair. Test applet 
 | --- | --- |
 | UDP integration | Script/application, language/runtime requirement, app name, API port and authorization steps; let each user authorize their own PIN |
 | Custom applet | `.mapl`, compatible client requirements, required variables/services, and a `.deck` if useful |
-| Stream Deck plugin | Complete permitted `.sdPlugin` package or source/build instructions, exact tested version/actions, external dependencies, and the experimental designation |
+| Stream Deck plugin | Complete permitted `.sdPlugin` package or source/build instructions, exact tested version/actions, external dependencies, and the documented compatibility limits |
 
 Document which settings belong to a deck and which require local setup. Test export/import on another isolated setup before claiming a deck is self-contained. Applet files, plugin binaries, plugin globals and external applications require separate installation. Plugin files only travel with the deck when explicitly captured through its resource API.
 

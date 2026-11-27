@@ -11,7 +11,7 @@ Build a small integration, add your own control to a deck, reuse a supported Str
 | Use an existing plugin action, or write a plugin using the Stream Deck protocol | [Stream Deck compatibility](stream-deck/guide.md) | A backend on the Windows PC, with an optional configuration window |
 | Call an MCP tool from a button, slider or applet event | [MCP connections and actions](mcp/guide.md) | MATRIC Desktop calls a separately configured MCP server |
 
-**Stream Deck support is experimental.** Compatibility depends on the plugin, version, action and external software it uses. The [combined encoder applet](stream-deck/encoder-applet.md) adds compatible images, built-in and custom encoder layouts, and tap/hold to rotary input. Custom layouts require applet 1.5 and a matching MATRIC Desktop build. Profile switching, Stream Deck deep links, Elgato action/profile import and export, continuous sliders, swipe navigation and special hardware displays remain excluded.
+**Stream Deck plugin support:** compatibility depends on the plugin, version, action and external software it uses. The [combined encoder applet](stream-deck/encoder-applet.md) adds compatible images, built-in and custom encoder layouts, and tap/hold to rotary input. Custom layouts require applet 1.5 and a matching MATRIC Desktop build. Profile switching, Stream Deck deep links, Elgato action/profile import and export, continuous sliders, swipe navigation and special hardware displays remain excluded.
 
 ![UDP, applet and Stream Deck extension paths](assets/extension-paths.svg)
 

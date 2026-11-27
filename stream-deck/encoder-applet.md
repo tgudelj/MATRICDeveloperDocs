@@ -1,6 +1,6 @@
 # Plugin touch strip and rotary
 
-**Experimental:** the **Plugin touch strip + rotary** applet represents one encoder channel: a touch display above a rotary, with one plugin action instance and one settings record. Place several containers beside each other for several channels. This follows Stream Deck+'s [dial and touch-strip model](https://docs.elgato.com/streamdeck/sdk/guides/dials/).
+The **Plugin touch strip + rotary** applet represents one encoder channel: a touch display above a rotary, with one plugin action instance and one settings record. Place several containers beside each other for several channels. This follows Stream Deck+'s [dial and touch-strip model](https://docs.elgato.com/streamdeck/sdk/guides/dials/).
 
 Use a MATRIC Desktop/client build that includes this applet. Custom layouts require **applet 1.5 and a MATRIC Desktop build with custom-layout support**; updating only the applet does not add the server-side loader. Earlier 2.9.19 installers may not include these features. Windows native, Node and OpenAction action plugins still have the [ordinary compatibility limits](guide.md#know-the-compatibility-boundary); import success does not certify display or touch behavior.
 
