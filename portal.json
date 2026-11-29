@@ -66,6 +66,10 @@
       "title": "Deck controls",
       "pages": [
         {
+          "title": "Custom font names",
+          "path": "decks/fonts.md"
+        },
+        {
           "title": "Windows cutouts (preview)",
           "path": "decks/windows-cutouts.md"
         }
