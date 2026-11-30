@@ -59,6 +59,20 @@ payload = json.loads(envelope["MessageData"])
 
 Read the [UDP reference](reference.md) for commands, state objects and event payloads. Continue with the [live status recipe](../recipes/live-status.md) to display your variable in an applet.
 
+## Revoke an application
+
+Open **Settings > API integration** and click the trash icon for the application's
+saved name and PIN. Deletion immediately saves the settings and revokes the
+authorization while leaving the dialog open. This also saves any other pending
+changes in the settings dialog; **Cancel** does not undo changes already saved by
+deletion. Different PINs for the same application name are separate authorizations.
+
+Keep **Require integration PIN** enabled to enforce the removal. The deleted
+credentials stop receiving integration notifications and cannot run commands
+without a new approval. With PIN checking disabled, observed applications can
+appear with the placeholder PIN `0000`; an observed entry without a saved
+authorization has no trash icon and does not represent a PIN grant.
+
 ## More integration examples
 
 For complete Windows C# applications, see [MATRICIntegrationDemo](https://github.com/tgudelj/MATRICIntegrationDemo). It includes raw UDP and C# SDK examples, a demo deck and build instructions.
