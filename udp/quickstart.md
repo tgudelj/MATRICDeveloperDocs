@@ -21,7 +21,13 @@ Install Python 3 on that PC and copy `status.py` there. From its folder, run:
 py status.py
 ```
 
-The program first sends `CONNECT`. If MATRIC asks you to authorize **Hobby status demo**, approve it and enter the displayed PIN into the terminal. Keep leading zeroes. With PIN checking disabled, press Enter at the terminal prompt.
+The program first sends `CONNECT`. If MATRIC asks you to authorize **Hobby status
+demo**, approve it and enter the displayed PIN into the terminal. If that name is
+already authorized, MATRIC does not show a new popup: enter its existing saved
+PIN instead. Keep leading zeroes. With PIN checking disabled, press Enter at the
+terminal prompt. A missing or incorrect PIN for an already authorized name is
+silently rejected; remove all saved authorizations for that name if you need to
+pair it again.
 
 The example prints the connected clients, selects the first one, sets the `Status` button label to **Hello from Python**, then publishes `hobby_temperature = 23.5`. It keeps listening and prints control interactions and variable updates until you press Ctrl+C.
 

@@ -9,11 +9,21 @@ Use `sendto` and `recvfrom` rather than restricting incoming traffic to source p
 | Common field | Meaning |
 | --- | --- |
 | `command` | Command name below |
-| `appName` | Stable application name shown in MATRIC's authorization UI |
+| `appName` | Stable, case-sensitive application name shown in MATRIC's authorization UI |
 | `appPIN` | PIN string issued by MATRIC when PIN checking is enabled |
 | `clientId` | Destination device for client commands; omitted or `null` broadcasts to connected clients |
 
-Send `CONNECT` without a PIN to begin authorization, then resend requests with the issued PIN. There is no PIN or CONNECT-success reply over UDP. The user approves locally; invalid credentials can open another authorization prompt. With PIN checking disabled, commands do not require a PIN.
+For a name without a saved authorization, send `CONNECT` without a PIN to begin
+pairing, then resend requests with the issued PIN. A name that already has a
+saved authorization must supply a valid saved PIN on `CONNECT` and every other
+command. Missing, empty or incorrect PINs for a saved name are silently ignored:
+they do not run commands, register an endpoint, create another authorization or
+open a new PIN popup. If multiple saved PINs exist for the same name, any valid
+one can be used. To pair that name again, remove all of its saved authorizations
+in **Settings > API integration**, then reconnect.
+
+There is no PIN, CONNECT-success or invalid-PIN reply over UDP. The user approves
+new names locally. With PIN checking disabled, commands do not require a PIN.
 
 For notifications, the server retains the first endpoint for a given application name and IP address. Keep a fixed local listening port. If you change it while MATRIC is running, notifications can still go to the old port; restart MATRIC to clear that runtime registration. `GETCONNECTEDCLIENTS` replies directly to the request's source endpoint.
 

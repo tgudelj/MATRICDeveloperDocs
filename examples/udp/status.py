@@ -41,7 +41,7 @@ def main():
 
         send("CONNECT")
         envelope["appPIN"] = getpass.getpass(
-            "Approve in MATRIC, then enter PIN (Enter if PIN checking is off): "
+            "Enter your saved or newly approved MATRIC PIN (Enter if PIN checking is off): "
         ) or None
         send("GETCONNECTEDCLIENTS")
         deadline = time.monotonic() + 10
