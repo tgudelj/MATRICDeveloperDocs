@@ -13,7 +13,7 @@ For a custom interface drawn inside a deck, start with an [applet](../applets/qu
 3. Set **Import source** to the parent folder containing the `.sdPlugin` folders. The default Elgato location is `%APPDATA%\Elgato\StreamDeck\Plugins`.
 4. Select a package and choose **Import selected plugin**. MATRIC makes a managed copy in `Documents\MATRIC\sdplugins`. Importing does not start its backend or change the original installation.
 5. On a test control's press event, add **Stream Deck plugin container**, then select **Choose plugin action**.
-6. Choose **Configure** if the action has settings. MATRIC may automatically save the **whole deck**, including other pending edits, and clear undo history before opening the configuration window.
+6. If the action has settings, choose **Configure** to the right of the **Choose plugin action** dropdown. MATRIC may automatically save the **whole deck**, including other pending edits, and clear undo history before opening the configuration window.
 7. Configure the plugin's target application, close the window, load the saved deck on a client and test the control.
 
 Starting with MATRIC Desktop **2.9.19**, you can instead choose **Import package…** in the plugin manager and select a `.streamDeckPlugin` ZIP package. In Windows Explorer, right-click the package and choose **Import plugin into MATRIC**; on Windows 11 this conventional command is under **Show more options**. The installer adds this command without changing the existing double-click association. Both routes use the same package validation and managed-copy import, leave the configured import source unchanged, and do not start the backend. If MATRIC is already running, the request goes to that instance; otherwise it starts MATRIC.
