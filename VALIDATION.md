@@ -2,6 +2,10 @@
 
 The integration and applet guides have a MATRIC 2.9.18 baseline from 11 November 2026. Stream Deck compatibility includes the MATRIC 2.9.19 Windows checks below, performed on 13 November 2026, and the custom-layout development checks on 14 November 2026. These records do not certify every client, installer or third-party plugin.
 
+## 400 × 400 page dimensions
+
+On 7 December 2026, MATRIC Desktop 2.9.36 passed a clean Release x64 solution build, both frontend builds and the mandatory core workflow gate. Coverage includes accepting 400 and rejecting 401 for both page dimensions, the 400 × 400 CSS grid, real library drag/move/resize interactions, and preservation of a control at the far boundary through save/reopen, independent Save As and export/reimport in isolated deck collections. Applet sizing messages and CSS-pixel units are unchanged. The updated layout guidance passes the documentation checker.
+
 ## Checks performed
 
 - Local documentation links, navigation, JSON examples and package/source consistency.
