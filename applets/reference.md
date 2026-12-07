@@ -138,6 +138,10 @@ MATRIC matches the iframe, control ID and event. `EventName` must exactly match 
 
 These are examples, not a universal payload for every action. For audio device/session discovery and mute requests, use the bundled mixer as the working reference.
 
+When binding **VJoy button**, install and configure a vJoy device using the [BrunnerInnovation releases](https://github.com/BrunnerInnovation/vJoy/releases). MATRIC automatically selects a compatible interface from the vJoy installation; copying DLLs into MATRIC is unnecessary. Restart MATRIC after installing or upgrading vJoy. If an interface mismatch is reported, repair or reinstall vJoy and restart MATRIC. No matching installed interface means vJoy actions are unavailable; other MATRIC actions remain usable.
+
+Select **Button #** from 1 through the selected device's configured button count, matching vJoy's numbering. Button 0 is invalid. Existing valid button assignments retain their numbers; reselect any older action set to 0. The button number comes from the saved action configuration, not the applet event's `Data`.
+
 ### Release held input
 
 A hotkey or vJoy hold needs an end event. For a custom `hold` event, send `hold-release` on pointer release or cancellation. The suffix needs no separate manifest event or action binding. The conventional `press`/`release` pair is also supported.
