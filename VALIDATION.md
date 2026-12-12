@@ -1,5 +1,13 @@
 # Example validation
 
+## Multiple Windows client instances
+
+On 12 December 2026, Windows client 1.6.8 passed its locked Release build, 32 core checks, 27 mask/layout checks, 12 JavaScript bridge tests, 103 desktop checks and 14 real-WebView2 cache checks. A separate 21-check multi-process harness covered simultaneous first startup, distinct TCP listeners and advertised identities, 400 coordinated log writes, session-only secondary preferences, lowest-slot reuse and crash recovery. Four real WPF/WebView2 processes loaded the compiled renderer with distinct native HTTP and WebSocket IDs. A targeted deck switch reached only the selected secondary instance, and a real pointer press/release carried another secondary instance's suffixed ID. Shared preference bytes were unchanged by secondary operations.
+
+The matching MATRIC Desktop 2.9.38 Release x64 build completed both frontend builds and passed the mandatory core workflow gate: 115 editor/browser checks plus native persistence, import/archive, embedded-resource, capture and related checks. Its 20 discovery checks include legacy defaults, invalid ports and JSON types, real TCP replies and retaining the selected port through delayed native approval. Test authorizations and client files were isolated from installed user data.
+
+The public discovery example passed a loopback responder check for actual bound-port advertisement, opaque suffixed IDs and EOF-framed replies. Documentation checks, the strict portal build, 25-page/download checks and six portal browser tests passed. These checks do not establish non-loopback firewall access, touch/multitouch, physical mixed-DPI transitions, Store-signed multi-launch/upgrade or purchase restoration. Browser storage, full-screen Escape arbitration and server input cleanup retain the limitations described in the [instance guide](decks/windows-instances.md).
+
 The integration and applet guides have a MATRIC 2.9.18 baseline from 11 November 2026. Stream Deck compatibility includes the MATRIC 2.9.19 Windows checks below, performed on 13 November 2026, and the custom-layout development checks on 14 November 2026. These records do not certify every client, installer or third-party plugin.
 
 ## 400 × 400 page dimensions

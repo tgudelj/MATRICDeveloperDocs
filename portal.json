@@ -72,6 +72,10 @@
         {
           "title": "Windows cutouts (preview)",
           "path": "decks/windows-cutouts.md"
+        },
+        {
+          "title": "Multiple Windows instances",
+          "path": "decks/windows-instances.md"
         }
       ]
     },
