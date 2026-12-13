@@ -74,10 +74,17 @@ In `SETBUTTONPROPS`, properties go inside `data`. In `SETBUTTONPROPSEX`, each ar
 | `imageOff`, `imageOn` | Image references understood by the client, such as deck image filenames |
 | `halign` | `left`, `center`, `right` |
 | `valign` | `top`, `mid`, `bottom` |
-| `padding` | Numeric string; percent of grid cell size, clamped to 0–50 |
-| `fontSize` | Numeric string as percent of grid cell size, or a size name below |
+| `padding` | Numeric string; percent of the control's shorter side in Desktop 2.9.40+, clamped to 0–50 |
+| `fontSize` | Numeric string as percent of the control's shorter side, or a size name below |
 
 Size names `small`, `medium`, `large`, `xlarge`, `xxlarge`, `xxxlarge` map to 10, 15, 30, 40, 60, 80 percent. Invalid padding is ignored. Omit a property or send `null` to leave it unchanged. Empty strings clear `text`, `imageOff` and `imageOn`.
+
+From Desktop 2.9.40, [label padding](../decks/fonts.md#label-padding) scales with
+the control's shorter side. For padding `"20"` and 75-pixel grid cells, a 1×1
+button has 15-pixel insets and a 2×2 button has 30-pixel insets. Earlier renderers
+use one grid cell as the reference. Existing configured values are retained;
+larger controls can therefore need smaller values to retain their previous
+insets. No UDP fields or wire formats change.
 
 From MATRIC Desktop 2.9.39, a deck can also configure a separate
 [active text size](../decks/fonts.md#active-text-and-icon-sizes). `fontSize`

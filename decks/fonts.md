@@ -88,6 +88,32 @@ Older renderers ignore the active size and use `TextSize`; an older server may
 discard the new field when saving. Use the updated MATRIC Desktop renderer to
 edit and retain active sizes. Existing decks need no conversion.
 
+## Label padding
+
+Starting with MATRIC Desktop **2.9.40**, `Config.Padding` is a percentage of the
+control's shorter side, applied equally to all four edges. The **Padding** field
+offers 0–50; zero removes the inset. Default and active labels share this value.
+It uses the same reference length as font size, so resizing a control without
+changing its aspect ratio preserves the relative label position and size.
+
+For example, with 75-pixel grid cells and padding `20`, a 1×1 button has 15 pixels
+of padding on each edge. A 2×2 button has 30 pixels, and a 2×1 button has 15 pixels.
+Editor zoom and the client's displayed grid size scale these distances too.
+Custom label CSS can override padding; fixed-pixel overrides retain their own
+layout behavior. Applet CSS and Stream Deck plugin title parameters keep their
+existing layout rules.
+
+Before 2.9.40, padding was a percentage of one grid cell. Saved values are retained
+without conversion. Controls whose shorter side is one cell look the same;
+controls larger in both dimensions now have proportionally larger insets. To
+retain an older control's inset at its current size, divide its padding by its
+shorter dimension in cells: for a 2×2 control, change `20` to `10`.
+
+The UDP [`padding` property](../udp/reference.md#button-properties) uses these same
+units in the updated renderer. Its numeric-string format, 0–50 clamp, invalid-value
+handling and null/omitted behavior are unchanged. Older renderers continue using
+grid-cell-relative padding.
+
 ## Older decks and servers
 
 Desktop versions before 2.9.32 used family names. There is no automatic
