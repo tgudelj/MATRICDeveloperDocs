@@ -79,6 +79,14 @@ In `SETBUTTONPROPS`, properties go inside `data`. In `SETBUTTONPROPSEX`, each ar
 
 Size names `small`, `medium`, `large`, `xlarge`, `xxlarge`, `xxxlarge` map to 10, 15, 30, 40, 60, 80 percent. Invalid padding is ignored. Omit a property or send `null` to leave it unchanged. Empty strings clear `text`, `imageOff` and `imageOn`.
 
+From MATRIC Desktop 2.9.39, a deck can also configure a separate
+[active text size](../decks/fonts.md#active-text-and-icon-sizes). `fontSize`
+continues to update the default size. The active size follows it when the deck
+uses **Same as default**; an explicitly configured active size stays independent.
+These UDP commands add no active-size field. A `SETCONTROLSSTATE` update that
+changes a button's `pressed` state also selects its configured active size,
+including an explicit zero.
+
 An ID takes precedence over a name when both are supplied. The single-property command updates the first name match; the batch command and state command update all name matches. Prefer unique names or IDs. Names are separate from the visible button text.
 
 ### Control state

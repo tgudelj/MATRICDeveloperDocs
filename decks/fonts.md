@@ -48,6 +48,46 @@ full font name; `fileName` remains the source filename:
 
 Use `name` as `FontFace`; use `fileName` only to identify the font file.
 
+## Active text and icon sizes
+
+MATRIC Desktop **2.9.39** supports separate default and active font sizes
+for buttons, sliders, rotary controls, rotary encoders, multi-position switches,
+touchpads and XY controls. In **Text**, clear **Same as default** to enter an
+**Active font size**. Selecting **Same as default** again makes active sizing
+follow the default dynamically. Format Painter also copies this setting.
+
+Deck generators can use the following configuration:
+
+```json
+{
+  "Config": {
+    "FontFace": "text",
+    "TextSize": 20,
+    "TextSizeActive": 32
+  }
+}
+```
+
+`TextSizeActive` is an optional integer using the same units as `TextSize`:
+percent of the control's shorter side. The editor offers 0–100. An omitted or
+`null` active size follows `TextSize`; explicit `0` hides the text or icon in
+the active state. This applies to default/custom fonts, Material Design Icons,
+and the label used to display a slider or rotary value. Custom label CSS can
+override the font size.
+
+The active condition matches active text color. Buttons, rotary center buttons,
+rotary encoders and multi-position switches use their pressed label state;
+sliders, touchpads and XY controls use their interaction state. A button held
+active by a toggle, variable binding or
+[`SETCONTROLSSTATE`](../udp/reference.md#control-state) uses its active size too.
+Changing only a switch's selected position does not change its pressed state.
+
+Color pickers, screen mirrors and the Stream Deck plugin title overlay do not
+use `TextSizeActive`. Plugin title parameters retain their existing sizing.
+Older renderers ignore the active size and use `TextSize`; an older server may
+discard the new field when saving. Use the updated MATRIC Desktop renderer to
+edit and retain active sizes. Existing decks need no conversion.
+
 ## Older decks and servers
 
 Desktop versions before 2.9.32 used family names. There is no automatic

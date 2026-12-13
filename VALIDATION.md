@@ -1,5 +1,9 @@
 # Example validation
 
+## Active text and icon sizes
+
+On 13 December 2026, MATRIC Desktop 2.9.39 passed its clean Release x64 solution build, including both frontend bundles, and the mandatory core workflow gate: 121 editor/browser checks plus native persistence, resource, import and embedding checks. Active-size coverage includes all seven supported control families with text and icons; explicit zero, null and omitted values; real button presses, slider dragging and touchpad/XY touches; toggle and external state changes; reactive configuration updates; both property editors; custom CSS precedence; and Format Painter inheritance. Isolated native deck collections preserve explicit and inherited sizes through page cloning, save/reopen, independent Save As and export/reimport. All 70 client tests passed. Screen mirrors and Stream Deck title overlays retain their previous sizing, and Color Picker remains excluded. Local documentation checks, the strict portal build and all 25 page/download checks passed. This change adds no UDP message fields.
+
 ## Multiple Windows client instances
 
 On 12 December 2026, Windows client 1.6.8 passed its locked Release build, 32 core checks, 27 mask/layout checks, 12 JavaScript bridge tests, 103 desktop checks and 14 real-WebView2 cache checks. A separate 21-check multi-process harness covered simultaneous first startup, distinct TCP listeners and advertised identities, 400 coordinated log writes, session-only secondary preferences, lowest-slot reuse and crash recovery. Four real WPF/WebView2 processes loaded the compiled renderer with distinct native HTTP and WebSocket IDs. A targeted deck switch reached only the selected secondary instance, and a real pointer press/release carried another secondary instance's suffixed ID. Shared preference bytes were unchanged by secondary operations.
