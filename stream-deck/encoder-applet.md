@@ -4,7 +4,7 @@ The **Plugin touch strip + rotary** applet represents one encoder channel: a tou
 
 Use a MATRIC Desktop/client build that includes this applet. Custom layouts require **applet 1.5 and a MATRIC Desktop build with custom-layout support**; updating only the applet does not add the server-side loader. Earlier 2.9.19 installers may not include these features. Windows native, Node and OpenAction action plugins still have the [ordinary compatibility limits](guide.md#know-the-compatibility-boundary); import success does not certify display or touch behavior.
 
-[Download the applet](../examples/applets/matric-plugin-encoder.mapl) or inspect its [source files](../examples/applets/matric-plugin-encoder). The installer bundles the same applet. The default deck's **Applets** page includes an example with custom knob artwork and an empty plugin selection; copy the read-only deck before configuring it. Plugin binaries are a separate dependency.
+[Download the applet](../examples/applets/matric-plugin-encoder.mapl) or inspect its [source files](../examples/applets/matric-plugin-encoder). The installer bundles the same applet. The default deck's **Stream Deck emulation** page includes both encoder applet examples, with custom artwork for the rotary and no preselected plugins; copy the read-only deck before configuring them. Plugin binaries are a separate dependency.
 
 ## Configure one channel
 
