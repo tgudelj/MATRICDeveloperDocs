@@ -30,6 +30,7 @@ Start with [Extend MATRIC](index.md) to choose the right extension path.
 
 - [Starter applet package](examples/applets/starter-applet.mapl): install on the MATRIC Windows PC, then customize the [source files](examples/applets/starter-applet). Includes proportional sizing, parameters, variable display and an action event.
 - [Plugin touch strip + rotary](examples/applets/matric-plugin-encoder.mapl): one encoder channel with configurable artwork and a shared plugin instance; see its [guide](stream-deck/encoder-applet.md) and [source](examples/applets/matric-plugin-encoder).
+- [Plugin display + touch encoder](examples/applets/matric-plugin-encoder-touch.mapl): a display with equal left, middle and right encoder touch areas; see the [guide](stream-deck/encoder-applet.md#display-with-three-touch-areas) and [source](examples/applets/matric-plugin-encoder-touch).
 - [Python UDP example](examples/udp/status.py): no third-party Python packages required.
 - [Hello applet](examples/applets/hello-applet): a minimal two-file message example.
 - [Hello Stream Deck plugin](examples/stream-deck/com.example.matrichello.sdPlugin): a small Node 24 action example.

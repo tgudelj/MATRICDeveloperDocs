@@ -141,7 +141,7 @@
   }
 
   canvas.addEventListener('pointerdown', event => {
-    if (!enabled || !display || gesture || event.button !== 0 || document.visibilityState === 'hidden') return;
+    if (document.body.dataset.input === 'encoder-zones' || !enabled || !display || gesture || event.button !== 0 || document.visibilityState === 'hidden') return;
     const position = point(event); if (!position) return;
     event.preventDefault(); canvas.setPointerCapture(event.pointerId);
     const active = gesture = {id:event.pointerId,position,sent:false};
@@ -171,8 +171,8 @@
     const currentImages = new Set((display?.items || []).filter(item => item.type === 'pixmap').map(item => item.value));
     if (display?.background) currentImages.add(display.background);
     for (const key of images.keys()) if (!currentImages.has(key)) images.delete(key);
-    message.textContent = display?.message || 'Choose a plugin action in the editor.';
-    message.hidden = !!display && !display.message;
+    message.textContent = (payload.editor ? payload.actionLabel : display?.message || payload.actionLabel) || 'Choose a plugin action in the editor.';
+    message.hidden = !payload.editor && !!display && !display.message;
     paintSoon();
   });
   new ResizeObserver(paintSoon).observe(canvas);

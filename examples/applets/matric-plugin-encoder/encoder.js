@@ -3,7 +3,7 @@
   const dial = document.getElementById('dial'), center = document.getElementById('center');
   const surface = document.getElementById('surface'), rotary = document.getElementById('rotary'), knobImage = document.getElementById('knob-image');
   const centerImage = document.getElementById('center-image');
-  const controlId = location.hash.slice(1), stepAngle = Math.PI / 12;
+  const controlId = location.hash.slice(1);
   const images = new Map();
   let enabled = false, parentOrigin = '*', drag = null, held = null, angle = 0, pulse = null;
   let parameters = {KnobSize:50,KnobGap:4}, normalImage = null, activeImage = null;
@@ -57,10 +57,11 @@
   }
   function rotate(ticks) {
     if (!enabled) return;
-    angle = (angle + ticks * 15) % 360; dial.style.setProperty('--angle',angle + 'deg');
+    angle = (angle + ticks * 360 / ticksPerRotation()) % 360; dial.style.setProperty('--angle',angle + 'deg');
     clearTimeout(pulse); pulse = setTimeout(() => { pulse = null; artwork(); },180); artwork();
     send('dialRotate',{ticks,pressed:held !== null});
   }
+  function ticksPerRotation() { return Math.round(bounded(parameters.TicksPerRotation,6,1,360)); }
   function direction(event) {
     const bounds = dial.getBoundingClientRect();
     return Math.atan2(event.clientY - bounds.top - bounds.height / 2,event.clientX - bounds.left - bounds.width / 2);
@@ -94,7 +95,8 @@
     const next = direction(event); let delta = next - drag.last;
     if (delta > Math.PI) delta -= 2 * Math.PI; if (delta < -Math.PI) delta += 2 * Math.PI;
     drag.last = next; drag.remaining += delta;
-    const count = Math.min(12,Math.floor(Math.abs(drag.remaining) / stepAngle)), sign = Math.sign(drag.remaining);
+    const stepAngle = 2 * Math.PI / ticksPerRotation();
+    const count = Math.floor((Math.abs(drag.remaining) + 1e-10) / stepAngle), sign = Math.sign(drag.remaining);
     for (let i = 0; i < count; i++) rotate(sign);
     drag.remaining -= sign * count * stepAngle;
   });

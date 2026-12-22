@@ -10,9 +10,9 @@ let server,browser,origin;
 test.before(async()=>{
   server=http.createServer((request,response)=>{
     response.setHeader('Allow-CSP-From','*');
-    if(request.url==='/'){
+    if(request.url==='/' || request.url==='/three-area'){
       response.setHeader('Content-Type','text/html');
-      response.end(`<iframe id="encoder" src="/applet.html#encoder-check" style="border:0;width:400px;height:400px"></iframe><script>
+      response.end(`<iframe id="encoder" src="${request.url==='/three-area'?'/touch':''}/applet.html#encoder-check" style="border:0;width:400px;height:400px"></iframe><script>
         window.events=[];const frame=document.querySelector('iframe');
         window.configure=parameters=>frame.contentWindow.postMessage({messageId:'PARAMSUPDATE',payload:parameters},location.origin);
         window.update=()=>frame.contentWindow.postMessage({messageId:'TOUCHSTRIPUPDATE',payload:{enabled:true,display:{version:1,width:200,height:100,layout:'$B1',items:[{key:'title',type:'text',rect:[16,10,136,24],value:'Volume',font:{size:16,weight:600}}]}}},location.origin);
@@ -20,9 +20,11 @@ test.before(async()=>{
         frame.addEventListener('load',()=>{configure({KnobSize:50,KnobGap:4});update();});
       </script>`);return;
     }
-    const name=new URL(request.url,'http://localhost').pathname.slice(1);
-    if(!['applet.html','applet.js','encoder.js'].includes(name)){response.writeHead(404);response.end();return;}
-    response.setHeader('Content-Type',name.endsWith('.js')?'text/javascript':'text/html');response.end(fs.readFileSync(path.join(root,name)));
+    const urlPath=new URL(request.url,'http://localhost').pathname;
+    const name=urlPath.split('/').pop();
+    if(!['applet.html','applet.js','encoder.js','touch-encoder.js'].includes(name)){response.writeHead(404);response.end();return;}
+    const folder=urlPath.startsWith('/touch/')?path.resolve(root,'../matric-plugin-encoder-touch'):root;
+    response.setHeader('Content-Type',name.endsWith('.js')?'text/javascript':'text/html');response.end(fs.readFileSync(path.join(folder,name)));
   });
   await new Promise(resolve=>server.listen(0,'127.0.0.1',resolve));origin='http://127.0.0.1:'+server.address().port;
   browser=await chromium.launch({headless:true,...(process.env.MATRIC_DOCS_BROWSER?{executablePath:process.env.MATRIC_DOCS_BROWSER}:{})});
@@ -39,6 +41,22 @@ test('downloaded encoder source routes dial and touch through one action event',
   await page.waitForFunction(()=>events.filter(event=>event.EventName==='input').length>=4);
   assert.deepEqual(await page.evaluate(()=>events.filter(event=>event.EventName==='input').map(event=>event.Data.type)),['dialRotate','dialDown','dialUp','touchTap']);
   assert.equal(await page.evaluate(()=>events.find(event=>event.Data?.type==='dialRotate').Data.ticks),1);
+  assert.deepEqual(errors,[]);
+});
+
+test('downloaded three-area encoder sends signed steps and a paired press from invisible regions',async t=>{
+  const page=await browser.newPage();t.after(()=>page.close());const errors=[];page.on('pageerror',error=>errors.push(error.message));
+  await page.goto(origin+'/three-area');const frame=page.frameLocator('iframe');
+  await frame.locator('#message').waitFor({state:'hidden'});
+  await frame.getByRole('button',{name:'Encoder counter-clockwise',exact:true}).click();
+  await frame.getByRole('button',{name:'Encoder press',exact:true}).click();
+  await frame.getByRole('button',{name:'Encoder clockwise',exact:true}).click();
+  await page.waitForFunction(()=>events.filter(e=>e.EventName==='input').length===4);
+  assert.deepEqual(await page.evaluate(()=>events.filter(e=>e.EventName==='input').map(e=>e.Data)),[
+    {type:'dialRotate',ticks:-1,pressed:false},{type:'dialDown'},{type:'dialUp'},{type:'dialRotate',ticks:1,pressed:false}]);
+  assert.equal(await frame.locator('button').evaluateAll(buttons=>buttons.every(button=>{
+    const style=getComputedStyle(button);return style.backgroundColor==='rgba(0, 0, 0, 0)'&&style.borderLeftWidth==='0px'&&style.borderRightWidth==='0px';
+  })),true);
   assert.deepEqual(errors,[]);
 });
 

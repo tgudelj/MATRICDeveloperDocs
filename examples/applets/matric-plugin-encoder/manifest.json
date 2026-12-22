@@ -4,8 +4,9 @@
   "Description": "One encoder channel with a touch display and rotary sharing a single plugin action and its settings. Configure the action under Plugin action.",
   "Author": "MATRIC",
   "VersionMajor": 1,
-  "VersionMinor": 5,
+  "VersionMinor": 6,
   "AppletParams": [
+    {"Name":"TicksPerRotation","DisplayName":"Ticks per rotation","ParamType":"number","Default":6,"Minimum":1,"Maximum":360},
     {"Name":"KnobImage","DisplayName":"Knob image","ParamType":"image","Default":null},
     {"Name":"KnobImageActive","DisplayName":"Knob image when interacting","ParamType":"image","Default":null},
     {"Name":"KnobSize","DisplayName":"Knob size (% of applet width)","ParamType":"number","Default":50,"Minimum":10,"Maximum":100},

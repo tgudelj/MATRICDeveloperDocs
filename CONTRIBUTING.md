@@ -31,7 +31,7 @@ The package is generated from the five starter source files with stable metadata
 
 The Windows cutout preview uses flat source files under `examples/decks/windows-cutouts`. Run `python tools/package-cutout.py` after edits and `python tools/package-cutout.py --check` to verify its synchronized `.deck`, non-overlapping PNG/SVG pages and image limits. This example requires matching development builds; do not describe it as available in the current production server/client.
 
-For the combined encoder source under `examples/applets/matric-plugin-encoder`, run `python tools/package-encoder.py` after edits. Keep it synchronized with the matching built-in applet and commit its `.mapl` alongside the four source files. `check-docs.py` verifies both packages.
+For the encoder sources under `examples/applets/matric-plugin-encoder` and `examples/applets/matric-plugin-encoder-touch`, run `python tools/package-encoder.py` after edits. Keep them synchronized with the matching built-in applets and commit each `.mapl` alongside its four source files. Both applets share identical `applet.js` display-renderer content. `check-docs.py` verifies the downloads against their sources.
 
 ## Run starter browser checks
 

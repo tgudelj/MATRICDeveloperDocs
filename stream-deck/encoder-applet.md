@@ -13,6 +13,16 @@ Use a MATRIC Desktop/client build that includes this applet. Custom layouts requ
 3. Under **Events and actions > Plugin action**, add **Stream Deck plugin container**, then choose an encoder-compatible action. Configure it once. The editor permits one plugin action in this event.
 4. Adjust the applet properties, save the deck and load it on a connected client. Live feedback is rendered on the client; the editor provides the layout preview.
 
+In the editor, a configured applet displays **Plugin name : Plugin action**. An unconfigured applet displays **Choose a plugin action in the editor.** Live client feedback continues to use the plugin's display. Missing plugin packages fall back to their saved identifiers.
+
+### Display with three touch areas
+
+Choose **Plugin display + touch encoder** for a display without a rotary knob. Its three equal, invisible areas have no borders or touch highlights and cover the fitted display: touch the left third for one counter-clockwise tick (`-1`), hold the middle third to press the encoder, and touch the right third for one clockwise tick (`1`). Releasing or cancelling the middle touch releases the encoder. Holding an outer area does not repeat ticks. These areas emulate encoder input; they do not send `touchTap` or long-press touch events. Plugin actions that require display taps should use the rotary applet instead.
+
+Both applets use the same encoder-compatible action selection and one settings record per control. The three-area applet keeps the logical 200 × 100 display proportions and centers it within the container; any unused margins do not accept input. The middle supports Space/Enter and the outer buttons support keyboard activation. It has no rotary artwork or sensitivity properties.
+
+Use **MATRIC Desktop 2.9.42 or later** for three-area encoder routing and the configured editor labels; installing the applets alone on an older host does not enable those features. The rotary applet's sensitivity setting works with applet 1.6 alone. [Download the three-area applet](../examples/applets/matric-plugin-encoder-touch.mapl) or inspect its [source](../examples/applets/matric-plugin-encoder-touch). Its ID is `matric-plugin-encoder-touch`; the retired `matric-plugin-touch-strip` remains unsupported and is not migrated.
+
 The applet sends rotation, center-button and touch input to this same saved occurrence. Separate applets or ordinary rotary event bindings create separate instances. They do not automatically share settings or plugin-local state. A plugin can refresh several instances from shared external state, such as Windows volume, but the protocol does not guarantee that synchronization.
 
 The former touch-only applet is no longer distributed or given encoder routing. Existing controls are not migrated. Replace them manually if needed; the combined applet retains the ID `matric-plugin-encoder`.
@@ -21,6 +31,7 @@ The former touch-only applet is no longer distributed or given encoder routing. 
 
 | Parameter | Type | Default | Meaning |
 | --- | --- | --- | --- |
+| `TicksPerRotation` | `number` | `6` | Rotation ticks per full pointer turn; whole numbers 1–360 (fractional values are rounded). Fewer ticks reduce sensitivity. Missing or invalid values use 6. Requires applet 1.6 |
 | `KnobImage` | `image` | None | Idle artwork; the built-in knob is used when absent or unavailable |
 | `KnobImageActive` | `image` | None | Artwork while dragging, holding the center, or briefly after a wheel/keyboard step; falls back to the idle artwork |
 | `KnobSize` | `number` | `50` | Knob size as a percentage of applet width; range 10–100 |
@@ -74,6 +85,8 @@ The manifest exposes one event, `input`, allowing `ActionStreamDeckContainer`. I
 ```
 
 Rotation is relative: `ticks` is exactly `1` or `-1`; `pressed` reports the applet's center-button state. Drag the outer knob, scroll the mouse wheel, or focus the knob and use the arrow keys. The center supports pointer input and Space/Enter. Repeated down/up notifications do not create duplicate transitions for the same source.
+
+With **Ticks per rotation** set to 6, each 60° of pointer rotation sends one tick. Existing controls without the property also use 6. Mouse-wheel events and arrow-key steps each send one tick; the property changes the pointer angle per tick and the knob's visual step, not the plugin's configured adjustment amount. Set the plugin's own step separately when needed.
 
 Touch coordinates are integers in the logical 200 × 100 display, with `0 <= x < 200` and `0 <= y < 100`. A short touch is sent on release. Holding for 500 ms sends `hold: true` once, without a second tap on release. Moving more than eight logical pixels, leaving the touch region or cancelling the pointer cancels a pending touch. The applet does not implement swipe navigation.
 
@@ -152,11 +165,11 @@ A valid layout switch replaces the old items with the selected layout's defaults
 
 Layouts and feedback are runtime state. Recovery snapshots retain the current scene, including its background. A backend restart creates new contexts using the manifest layout; plugins can restore another layout from their saved settings. Layouts, images and plugin binaries remain package resources and are not added to a MATRIC deck export.
 
-To update an existing installation, install a matching MATRIC Desktop build and replace the applet with version 1.5 using the download above, or use an installer that includes it. Reload the client after updating. The applet ID and deck parameters remain unchanged; saved knob and center artwork do not need to be recreated.
+To update an existing installation, install a matching MATRIC Desktop build and replace the rotary applet with version 1.6 using the download above, or use an installer that includes it. Reload the client after updating. Saved knob and center artwork do not need to be recreated. The new sensitivity property defaults to 6 on existing controls as well as newly added controls.
 
 ### Built-in host message
 
-This applet also receives `TOUCHSTRIPUPDATE` from its actual parent. Its payload is `{display, enabled}`. A valid display has `version: 1`, `width: 200`, `height: 100`, the selected `layout`, and at most 32 `items` with keys, types, rectangles and values. An optional `background` contains a prepared image data URL. An initial layout failure can instead supply `message` and an empty item array. `display: null` clears feedback. This is a reserved built-in channel, not a general permission for arbitrary applets to host plugin encoders. Changing the applet ID disables this routing. See the source for the renderer; ordinary applets should use the [general applet messages](../applets/reference.md#messages-from-matric).
+Both built-in encoder applets receive `TOUCHSTRIPUPDATE` from their actual parent. Its payload is `{display, enabled, editor, actionLabel}`. `editor` selects the static editor label and `actionLabel` is the selected plugin/action display text or null. A valid display has `version: 1`, `width: 200`, `height: 100`, the selected `layout`, and at most 32 `items` with keys, types, rectangles and values. An optional `background` contains a prepared image data URL. An initial layout failure can instead supply `message` and an empty item array. `display: null` clears feedback. This is a reserved built-in channel, not a general permission for arbitrary applets to host plugin encoders. Only the two documented built-in encoder IDs receive this routing. See the source for the renderer; ordinary applets should use the [general applet messages](../applets/reference.md#messages-from-matric).
 
 ### Logical device metadata
 

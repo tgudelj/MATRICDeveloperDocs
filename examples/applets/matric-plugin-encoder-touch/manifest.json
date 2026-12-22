@@ -1,0 +1,17 @@
+{
+  "AppletId": "matric-plugin-encoder-touch",
+  "DisplayName": "Plugin display + touch encoder",
+  "Description": "One plugin encoder display with three equal touch areas: left rotates counter-clockwise, middle presses the encoder, right rotates clockwise. Configure one shared Plugin action.",
+  "Author": "MATRIC",
+  "VersionMajor": 1,
+  "VersionMinor": 0,
+  "AppletParams": [],
+  "EventsDefinition": [
+    {
+      "Name": "input",
+      "DisplayName": "Plugin action",
+      "Description": "The shared action for the display, counter-clockwise and clockwise steps, and encoder press/release.",
+      "AllowedActions": ["ActionStreamDeckContainer"]
+    }
+  ]
+}

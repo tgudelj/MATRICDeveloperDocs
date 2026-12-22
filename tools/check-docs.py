@@ -81,14 +81,15 @@ def main():
         assert archive.testzip() is None
         for name in names:
             assert archive.read(name) == (starter / name).read_bytes(), f"Rebuild starter package: {name}"
-    encoder = applets / "matric-plugin-encoder"
-    with zipfile.ZipFile(applets / "matric-plugin-encoder.mapl") as archive:
-        names = ["manifest.json", "applet.html", "applet.js", "encoder.js"]
-        assert sorted(archive.namelist()) == sorted(names)
-        assert archive.testzip() is None
-        for name in names:
-            assert archive.read(name) == (encoder / name).read_bytes(), f"Rebuild encoder package: {name}"
-        assert "../" not in archive.read("applet.html").decode("utf-8")
+    for applet_id, script in [("matric-plugin-encoder", "encoder.js"), ("matric-plugin-encoder-touch", "touch-encoder.js")]:
+        encoder = applets / applet_id
+        with zipfile.ZipFile(applets / (applet_id + ".mapl")) as archive:
+            names = ["manifest.json", "applet.html", "applet.js", script]
+            assert sorted(archive.namelist()) == sorted(names)
+            assert archive.testzip() is None
+            for name in names:
+                assert archive.read(name) == (encoder / name).read_bytes(), f"Rebuild encoder package: {name}"
+            assert "../" not in archive.read("applet.html").decode("utf-8")
     print("Passed: local links and anchors, JSON examples, navigation, manifests and applet packages")
 
 
