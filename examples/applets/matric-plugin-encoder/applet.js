@@ -30,14 +30,25 @@
     return gradient;
   }
 
-  function image(value) {
-    if (typeof value !== 'string' || value.length > 800000 || !/^data:image\/(png|jpeg|gif|bmp|svg\+xml);base64,[A-Za-z0-9+/=]*$/.test(value)) return null;
-    if (!images.has(value)) {
-      const decoded = new Image(); decoded.onload = paintSoon; decoded.onerror = paintSoon; decoded.src = value;
-      images.set(value, decoded);
+  function prepareImages() {
+    const sources = new Set();
+    if (display?.background) sources.add(display.background);
+    for (const item of display?.items || []) {
+      if (item.type === 'pixmap' && item.enabled !== false && item.opacity !== 0) sources.add(item.value);
     }
-    const decoded = images.get(value);
-    return decoded.complete && decoded.naturalWidth > 0 ? decoded : null;
+    for (const [source, bitmap] of images) {
+      if (sources.has(source)) continue;
+      bitmap.onload = bitmap.onerror = null;
+      images.delete(source);
+    }
+    for (const source of sources) {
+      if (images.has(source) || typeof source !== 'string' || source.length > 800000 ||
+          !/^data:image\/(png|jpeg|gif|bmp|svg\+xml);base64,[A-Za-z0-9+/=]*$/.test(source)) continue;
+      const bitmap = new Image();
+      bitmap.onload = bitmap.onerror = paintSoon;
+      images.set(source, bitmap);
+      bitmap.src = source;
+    }
   }
 
   function text(item, width, height) {
@@ -96,6 +107,8 @@
   }
 
   function paint() {
+    // Resizing also clears the canvas. Keep its pixels until every layer has loaded or failed.
+    for (const bitmap of images.values()) if (!bitmap.complete) return;
     const bounds = canvas.getBoundingClientRect(), ratio = Math.min(3, window.devicePixelRatio || 1);
     const width = Math.max(1, Math.round(bounds.width * ratio)), height = Math.max(1, Math.round(bounds.height * ratio));
     if (canvas.width !== width || canvas.height !== height) { canvas.width = width; canvas.height = height; }
@@ -103,8 +116,8 @@
     const scale = Math.min(width / 200, height / 100);
     context.setTransform(scale,0,0,scale,(width - scale * 200) / 2,(height - scale * 100) / 2);
     if (!display) return;
-    const background = image(display.background);
-    if (background) context.drawImage(background,0,0,200,100);
+    const background = images.get(display.background);
+    if (background?.naturalWidth) context.drawImage(background,0,0,200,100);
     for (const item of [...display.items].sort((a,b) => number(a.zOrder,0) - number(b.zOrder,0))) {
       if (item.enabled === false || !Array.isArray(item.rect) || item.rect.length !== 4) continue;
       const [x,y,w,h] = item.rect;
@@ -114,8 +127,8 @@
       if (item.background) { context.fillStyle = color(item.background,w); context.fillRect(0,0,w,h); }
       if (item.type === 'text') text(item,w,h);
       else if (item.type === 'pixmap') {
-        const bitmap = image(item.value);
-        if (bitmap) {
+        const bitmap = images.get(item.value);
+        if (bitmap?.naturalWidth && bitmap.naturalHeight) {
           const fit = Math.min(w / bitmap.naturalWidth,h / bitmap.naturalHeight);
           const imageWidth = bitmap.naturalWidth * fit, imageHeight = bitmap.naturalHeight * fit;
           context.drawImage(bitmap,(w - imageWidth) / 2,(h - imageHeight) / 2,imageWidth,imageHeight);
@@ -168,9 +181,7 @@
     enabled = payload.enabled === true; if (!enabled) cancel();
     display = next && next.version === 1 && next.width === 200 && next.height === 100 && Array.isArray(next.items) && next.items.length <= 32 ? next : null;
     if (!display) cancel();
-    const currentImages = new Set((display?.items || []).filter(item => item.type === 'pixmap').map(item => item.value));
-    if (display?.background) currentImages.add(display.background);
-    for (const key of images.keys()) if (!currentImages.has(key)) images.delete(key);
+    prepareImages();
     message.textContent = (payload.editor ? payload.actionLabel : display?.message || payload.actionLabel) || 'Choose a plugin action in the editor.';
     message.hidden = !payload.editor && !!display && !display.message;
     paintSoon();

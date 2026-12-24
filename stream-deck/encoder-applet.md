@@ -4,7 +4,7 @@ The **Plugin touch strip + rotary** applet represents one encoder channel: a tou
 
 Use a MATRIC Desktop/client build that includes this applet. Custom layouts require **applet 1.5 and a MATRIC Desktop build with custom-layout support**; updating only the applet does not add the server-side loader. Earlier 2.9.19 installers may not include these features. Windows native, Node and OpenAction action plugins still have the [ordinary compatibility limits](guide.md#know-the-compatibility-boundary); import success does not certify display or touch behavior.
 
-[Download the applet](../examples/applets/matric-plugin-encoder.mapl) or inspect its [source files](../examples/applets/matric-plugin-encoder). The installer bundles the same applet. The default deck's **Stream Deck emulation** page includes both encoder applet examples, with custom artwork for the rotary and no preselected plugins; copy the read-only deck before configuring them. Plugin binaries are a separate dependency.
+[Download the applet](../examples/applets/matric-plugin-encoder.mapl) or inspect its [source files](../examples/applets/matric-plugin-encoder). MATRIC 2.9.44 includes both encoder applets. Copy the read-only default deck and open its **Stream Deck emulation** page. The rotary example includes custom artwork. Both examples have their own **Plugin action** ready to configure, with no plugin preselected. Install the plugins you want to use separately.
 
 ## Configure one channel
 
@@ -165,7 +165,9 @@ A valid layout switch replaces the old items with the selected layout's defaults
 
 Layouts and feedback are runtime state. Recovery snapshots retain the current scene, including its background. A backend restart creates new contexts using the manifest layout; plugins can restore another layout from their saved settings. Layouts, images and plugin binaries remain package resources and are not added to a MATRIC deck export.
 
-To update an existing installation, install a matching MATRIC Desktop build and replace the rotary applet with version 1.6 using the download above, or use an installer that includes it. Reload the client after updating. Saved knob and center artwork do not need to be recreated. The new sensitivity property defaults to 6 on existing controls as well as newly added controls.
+The [rotary applet 1.7](../examples/applets/matric-plugin-encoder.mapl) and [three-area applet 1.1](../examples/applets/matric-plugin-encoder-touch.mapl) keep the last display visible while the next update's background and visible images load. They draw the new display together, skipping any image that fails to load. A newer update supersedes pending artwork. An explicit clear still clears the display. If a plugin sends separate updates, each can appear independently.
+
+To update an existing compatible installation, run the MATRIC 2.9.44 installer or open the matching `.mapl` package on the MATRIC Server PC. Reload the client after updating. Saved knob and center artwork stay in place. The rotary sensitivity defaults to 6 on both existing and new controls.
 
 ### Built-in host message
 

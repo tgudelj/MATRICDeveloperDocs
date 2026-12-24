@@ -4,7 +4,9 @@ This is the self-contained built-in MATRIC applet for one plugin encoder channel
 
 Use a Desktop/client build that includes the combined encoder integration. Keep `AppletId: matric-plugin-encoder`; changing the ID disables the built-in routing. The original 2.9.19 installer may not include this integration.
 
-Version **1.6** adds **Ticks per rotation**, defaulting to 6 (one tick every 60 degrees) for both new and existing controls. Set a whole number from 1 to 360; fewer ticks reduce pointer sensitivity. Wheel and keyboard steps each send one tick. It also shows the selected plugin and action names in the editor when used with a matching MATRIC Desktop build.
+Version **1.7** keeps the previous display visible while new background and overlay images load. Replace the applet on the server and reload the client to use this update.
+
+Version **1.6** introduced **Ticks per rotation**, defaulting to 6 (one tick every 60 degrees) for both new and existing controls. Set a whole number from 1 to 360; fewer ticks reduce pointer sensitivity. Wheel and keyboard steps each send one tick. It also shows the selected plugin and action names in the editor when used with a matching MATRIC Desktop build.
 
 Package-defined custom layouts support up to 32 items, a prepared background image and text fade. Use this with a MATRIC Desktop build that includes the custom-layout loader. Updating this browser applet alone cannot add host features. Existing knob/center artwork and deck parameters are retained when the package is replaced.
 

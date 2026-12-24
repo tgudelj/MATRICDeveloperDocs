@@ -4,7 +4,7 @@
   "Description": "One plugin encoder display with three equal touch areas: left rotates counter-clockwise, middle presses the encoder, right rotates clockwise. Configure one shared Plugin action.",
   "Author": "MATRIC",
   "VersionMajor": 1,
-  "VersionMinor": 0,
+  "VersionMinor": 1,
   "AppletParams": [],
   "EventsDefinition": [
     {

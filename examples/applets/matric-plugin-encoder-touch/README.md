@@ -4,6 +4,8 @@ This self-contained built-in MATRIC applet displays one plugin encoder channel w
 
 Use MATRIC Desktop **2.9.42 or later** and reload your client. Keep `AppletId: matric-plugin-encoder-touch`; other IDs do not receive its built-in routing. Installing this applet alone on an older host does not enable it. Each control owns one saved plugin action and settings record, shared by its display and all three areas.
 
+Version **1.1** keeps the previous display visible while new background and overlay images load. Replace the applet on the server and reload the client to use this update.
+
 - [Importable applet package](../matric-plugin-encoder-touch.mapl)
 - [Setup, input contracts and compatibility](../../../stream-deck/encoder-applet.md#display-with-three-touch-areas)
 - Runtime source: [manifest.json](manifest.json), [applet.html](applet.html), [applet.js](applet.js), [touch-encoder.js](touch-encoder.js)
