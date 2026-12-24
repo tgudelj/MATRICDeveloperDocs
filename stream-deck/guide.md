@@ -152,6 +152,12 @@ Starting with MATRIC Desktop **2.9.29**, an occurrence in a loaded deck uses the
 
 An inspector opened before the deck is loaded starts on the editor preview device. Loading the deck moves that occurrence to its execution device; the last client leaving moves an open inspector back to preview. These device transitions send `willDisappear` followed by `willAppear` with current saved settings while preserving the inspector registration and action context. Closing one inspector does not close another inspector attached to the live occurrence. Context identifiers remain temporary and must not be stored as durable settings.
 
+For a file picker, use [`<sdpi-file>`](https://sdpi-components.dev/docs/components/file) to save the selected path in a setting. For example, `<sdpi-file setting="lamp" accept=".png"></sdpi-file>` saves the full Windows path under `lamp`.
+
+Starting with MATRIC Desktop **2.9.43**, a custom `<input type="file">` provides the full Windows path on each selected `File` during `input` and `change`. Read `input.files[0]?.path` directly, without URL decoding. With `multiple`, each file has its own path in selection order. Cancel keeps the previous selection. This `path` property is a MATRIC compatibility feature. Other hosts, ordinary browsers and earlier MATRIC builds may omit it.
+
+For compatibility, MATRIC also sets `input.value` to `C:\fakepath\` followed by the URL-encoded absolute path of the first file. Older inspectors can strip that prefix and call `decodeURIComponent` once. In an ordinary browser the same prefix usually hides the directory, so stripping it gives only a filename.
+
 For files that should travel with a deck, use `setResources` with a complete key-to-absolute-file-path map. MATRIC snapshots those files into the deck; `getResources` and event payloads return resolved server-local paths. Replacing the map with `{}` clears its references. Merely storing a path in settings does not capture the file.
 
 MATRIC copying, Save As and `.deck` export preserve referenced managed resources with independent identities. Plugin binaries, global settings and external application installations are not included. Install matching dependencies on the receiving PC and configure credentials there.
