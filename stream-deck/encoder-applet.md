@@ -4,7 +4,7 @@ The **Plugin touch strip + rotary** applet represents one encoder channel: a tou
 
 Use a MATRIC Desktop/client build that includes this applet. Custom layouts require **applet 1.5 and a MATRIC Desktop build with custom-layout support**; updating only the applet does not add the server-side loader. Earlier 2.9.19 installers may not include these features. Windows native, Node and OpenAction action plugins still have the [ordinary compatibility limits](guide.md#know-the-compatibility-boundary); import success does not certify display or touch behavior.
 
-[Download the applet](../examples/applets/matric-plugin-encoder.mapl) or inspect its [source files](../examples/applets/matric-plugin-encoder). MATRIC 2.9.44 includes both encoder applets. Copy the read-only default deck and open its **Stream Deck emulation** page. The rotary example includes custom artwork. Both examples have their own **Plugin action** ready to configure, with no plugin preselected. Install the plugins you want to use separately.
+[Download the applet](../examples/applets/matric-plugin-encoder.mapl) or inspect its [source files](../examples/applets/matric-plugin-encoder). MATRIC 2.9.45 includes rotary applet 1.13 and the three-area encoder applet. Copy the read-only default deck and open its **Stream Deck emulation** page. The rotary example uses a fixed background, a full-size rotating knob and separate pictures for the released and pressed center button. Both examples have their own **Plugin action** ready to configure, with no plugin preselected. Install the plugins you want to use separately.
 
 ## Configure one channel
 
@@ -32,23 +32,37 @@ The former touch-only applet is no longer distributed or given encoder routing. 
 | Parameter | Type | Default | Meaning |
 | --- | --- | --- | --- |
 | `TicksPerRotation` | `number` | `6` | Rotation ticks per full pointer turn; whole numbers 1–360 (fractional values are rounded). Fewer ticks reduce sensitivity. Missing or invalid values use 6. Requires applet 1.6 |
+| `DialBackgroundImage` | `image` | None | **Dial background image** stays fixed behind the built-in or custom knob. Requires rotary applet 1.13 |
 | `KnobImage` | `image` | None | Idle artwork; the built-in knob is used when absent or unavailable |
 | `KnobImageActive` | `image` | None | Artwork while dragging, holding the center, or briefly after a wheel/keyboard step; falls back to the idle artwork |
+| `FillDial` | `bool` | `false` | **Fill dial with knob image** enlarges the idle and active images to cover the full circular dial. Requires rotary applet 1.8 |
 | `KnobSize` | `number` | `50` | Knob size as a percentage of applet width; range 10–100 |
 | `CenterButtonImage` | `image` | None | Independent, non-rotating center-button artwork |
 | `CenterButtonImageActive` | `image` | None | Artwork while the center button is held; falls back to its idle image |
 | `CenterButtonSize` | `number` | `36` | Center-button diameter as a percentage of the knob diameter; range 10–90 |
 | `KnobGap` | `number` | `4` | Minimum separation from the strip as a percentage of applet width; range 0–100 |
+| `VibrateOnTick` | `bool` | `true` | **Vibrate on encoder tick** requests a pulse for each rotation step. Requires rotary applet 1.8 |
+| `TickVibrationMs` | `number` | `40` | **Tick vibration (ms)** sets the duration of a tick pulse, from 10 to 100 ms. Requires rotary applet 1.9 |
+| `VibrateOnPress` | `bool` | `true` | **Vibrate on center button press** requests one pulse when the button goes down. Requires rotary applet 1.8 |
+| `PressVibrationMs` | `number` | `40` | **Center press vibration (ms)** sets the duration of a press pulse, from 10 to 100 ms. Requires rotary applet 1.9 |
 
-The layout reserves room for the diagonal of rotating artwork, centers the strip and knob, and scales the complete group down when the available height is insufficient. The requested size can therefore be reduced in a short container. Images retain their aspect ratio. A long rectangular image may leave unused space.
+By default the applet leaves room for the corners of a rotating picture. With **Fill dial with knob image** on, the picture keeps its proportions and the dial crops it to a circle. Use a square image with the pointer inside the circle and trim transparent margins for the largest visible knob. The built-in knob, center button, strip and touch targets stay the same. In a short container the entire group scales down to fit.
+
+For a fixed scale, choose **Dial background image** under **Applet parameters**. The applet centers the entire picture in the square dial area and preserves its proportions. It stays still while the knob turns and has no effect on the touch targets or strip display. With **Fill dial with knob image** on, use transparent areas in both knob pictures to keep the markings visible. Clearing the background or choosing an unavailable file leaves the knob on its original backdrop.
+
+Try the [sample dial scale](../examples/stream-deck/dial-scale.svg) with **Fill dial with knob image** off and **Ticks per rotation** set to 6. The pointer moves one large mark per tick. The marks show relative rotation. Read the actual value from the plugin display.
+
+Both vibration switches work independently. Dragging, wheel and arrow-key steps can trigger tick feedback. A pointer press or Space/Enter can trigger center feedback once per press. Holding, releasing and tapping the strip produce no extra pulses. The applet requests vibration locally through the [browser Vibration API](https://www.w3.org/TR/vibration/). Device support, browser restrictions and user settings can suppress vibration. Input messages stay the same even if a request is blocked.
+
+Starting with rotary applet 1.10, both switches default to on. New controls and controls without saved vibration settings use a 40 ms pulse for each tick and center press. Saved switches and durations take precedence, including an explicit `false`. Missing or invalid durations use 40 ms. The applet rounds numeric values to whole milliseconds and limits them to 10–100 ms. Changing a duration leaves its switch unchanged.
 
 The center's hit area follows its configured size. Its image changes only while the center is pressed, independently of outer-knob rotation or wheel input. The maximum size leaves an outer ring available for dragging. Unavailable pressed artwork falls back to the idle artwork; existing applets without these parameters retain the default center size and appearance.
 
-The encoder controls suppress the browser's tap-highlight overlay so it does not obscure the pressed artwork. Keyboard focus indicators remain visible.
+Rotary applet 1.12 removed the extra cyan focus ring around the dial and center button. Keyboard focus brightens the selected part. Touch, mouse and wheel input clear the keyboard highlight. A rim drawn into a custom image is still visible.
 
 An in-place saved-deck update retries previously failed artwork loads without changing decks or reloading the applet document. Resource revision changes also resend resolved image URLs to retained applets. Successfully loaded images remain cached.
 
-The editor's image picker stores a flat deck filename in `Config.AdditionalResources`, keyed by the parameter name. `AppletParams` holds the numeric values. On `PARAMSUPDATE`, MATRIC merges the resource entries into the parameter object as resolved, revision-aware deck URLs. For example:
+The editor's image picker stores a flat deck filename in `Config.AdditionalResources`, keyed by the parameter name. `AppletParams` holds the numeric values and boolean switches. On `PARAMSUPDATE`, MATRIC merges the resource entries into the parameter object as resolved, revision-aware deck URLs. This example enables a full dial and feedback only on center presses.
 
 ```json
 {
@@ -56,6 +70,12 @@ The editor's image picker stores a flat deck filename in `Config.AdditionalResou
   "payload": {
     "KnobSize": 50,
     "KnobGap": 4,
+    "FillDial": true,
+    "VibrateOnTick": false,
+    "TickVibrationMs": 40,
+    "VibrateOnPress": true,
+    "PressVibrationMs": 40,
+    "DialBackgroundImage": "http://matric-host:39728/decks/deck-id/dial-scale.svg?v=revision",
     "KnobImage": "http://matric-host:39728/decks/deck-id/knob.svg?v=revision",
     "KnobImageActive": "http://matric-host:39728/decks/deck-id/knob-active.svg?v=revision"
   }
@@ -165,9 +185,9 @@ A valid layout switch replaces the old items with the selected layout's defaults
 
 Layouts and feedback are runtime state. Recovery snapshots retain the current scene, including its background. A backend restart creates new contexts using the manifest layout; plugins can restore another layout from their saved settings. Layouts, images and plugin binaries remain package resources and are not added to a MATRIC deck export.
 
-The [rotary applet 1.7](../examples/applets/matric-plugin-encoder.mapl) and [three-area applet 1.1](../examples/applets/matric-plugin-encoder-touch.mapl) keep the last display visible while the next update's background and visible images load. They draw the new display together, skipping any image that fails to load. A newer update supersedes pending artwork. An explicit clear still clears the display. If a plugin sends separate updates, each can appear independently.
+Starting with rotary applet 1.7 and [three-area applet 1.1](../examples/applets/matric-plugin-encoder-touch.mapl), both applets keep the last display visible while the next update's background and visible images load. They draw the new display together, skipping any image that fails to load. A newer update supersedes pending artwork. An explicit clear still clears the display. If a plugin sends separate updates, each can appear independently.
 
-To update an existing compatible installation, run the MATRIC 2.9.44 installer or open the matching `.mapl` package on the MATRIC Server PC. Reload the client after updating. Saved knob and center artwork stay in place. The rotary sensitivity defaults to 6 on both existing and new controls.
+If you use MATRIC 2.9.44 with its bundled rotary applet 1.7, open [rotary applet 1.13](../examples/applets/matric-plugin-encoder.mapl) on the MATRIC Server PC, choose **Reload applet and refresh catalog** in the editor and reload the client. MATRIC 2.9.45 includes this update. Both durations appear above the vibration switches so their labels have room on narrow panels. Saved artwork, switches and durations stay in place. New controls use the original fit and default to 6 ticks per rotation.
 
 ### Built-in host message
 

@@ -2,12 +2,12 @@
   'use strict';
   const dial = document.getElementById('dial'), center = document.getElementById('center');
   const surface = document.getElementById('surface'), rotary = document.getElementById('rotary'), knobImage = document.getElementById('knob-image');
-  const centerImage = document.getElementById('center-image');
+  const dialBackground = document.getElementById('dial-background'), centerImage = document.getElementById('center-image');
   const controlId = location.hash.slice(1);
   const images = new Map();
   let enabled = false, parentOrigin = '*', drag = null, held = null, angle = 0, pulse = null;
   let parameters = {KnobSize:50,KnobGap:4}, normalImage = null, activeImage = null;
-  let centerNormalImage = null, centerActiveImage = null;
+  let backgroundImage = null, centerNormalImage = null, centerActiveImage = null;
 
   function bounded(value, fallback, minimum, maximum) {
     return typeof value === 'number' && Number.isFinite(value) ? Math.max(minimum,Math.min(maximum,value)) : fallback;
@@ -16,7 +16,7 @@
     const {width,height} = document.body.getBoundingClientRect(), padding = Math.min(8,width / 12,height / 12);
     const availableWidth = Math.max(0,width - 2 * padding), availableHeight = Math.max(0,height - 2 * padding);
     const stripHeight = availableWidth / 2, knobSize = availableWidth * bounded(parameters.KnobSize,50,10,100) / 100;
-    // Reserve the full diagonal so rectangular artwork remains visible at every rotation angle.
+    // Both image modes share the same hit area. The default fit reserves the artwork's diagonal.
     const knobBox = knobSize * Math.SQRT2, gap = availableWidth * bounded(parameters.KnobGap,4,0,100) / 100;
     const scale = Math.min(1,availableHeight / Math.max(1,stripHeight + gap + knobBox));
     const top = (height - (stripHeight + gap + knobBox) * scale) / 2;
@@ -33,17 +33,21 @@
   function artwork() {
     const interacting = drag !== null || held !== null || pulse !== null;
     const ready = source => { const decoded = images.get(source); return decoded?.complete && decoded.naturalWidth > 0; };
-    for (const [element,owner,normal,active,pressed] of [[knobImage,dial,normalImage,activeImage,interacting],
+    for (const [element,owner,normal,active,pressed] of [
+      [dialBackground,null,backgroundImage,null,false],
+      [knobImage,dial,normalImage,activeImage,interacting],
       [centerImage,center,centerNormalImage,centerActiveImage,held !== null]]) {
       const source = pressed && ready(active) ? active : ready(normal) ? normal : null;
-      element.hidden = !source; owner.classList.toggle('custom-image',!!source);
+      element.hidden = !source; owner?.classList.toggle('custom-image',!!source);
       if (source && element.getAttribute('src') !== source) element.src = source;
     }
   }
   function loadArtwork() {
+    knobImage.classList.toggle('fill-dial',parameters.FillDial === true);
+    backgroundImage = imageSource(parameters.DialBackgroundImage);
     normalImage = imageSource(parameters.KnobImage); activeImage = imageSource(parameters.KnobImageActive);
     centerNormalImage = imageSource(parameters.CenterButtonImage); centerActiveImage = imageSource(parameters.CenterButtonImageActive);
-    const sources = [normalImage,activeImage,centerNormalImage,centerActiveImage];
+    const sources = [backgroundImage,normalImage,activeImage,centerNormalImage,centerActiveImage];
     for (const source of images.keys()) if (!sources.includes(source)) images.delete(source);
     // A saved-deck update may retry a resource that failed during the previous load.
     for (const source of sources) if (source && (!images.has(source) || images.get(source).complete && images.get(source).naturalWidth === 0)) {
@@ -55,11 +59,19 @@
   function send(type, values = {}) {
     parent.postMessage({messageId:'cce-' + controlId,payload:{EventName:'input',Data:{type,...values}}},parentOrigin);
   }
+  function vibrate(duration) {
+    try {
+      if (typeof navigator.vibrate === 'function') navigator.vibrate(Math.round(bounded(duration,40,10,100)));
+    } catch {
+      // Some WebViews expose vibration but block it for embedded content.
+    }
+  }
   function rotate(ticks) {
     if (!enabled) return;
     angle = (angle + ticks * 360 / ticksPerRotation()) % 360; dial.style.setProperty('--angle',angle + 'deg');
     clearTimeout(pulse); pulse = setTimeout(() => { pulse = null; artwork(); },180); artwork();
     send('dialRotate',{ticks,pressed:held !== null});
+    if (parameters.VibrateOnTick !== false) vibrate(parameters.TickVibrationMs);
   }
   function ticksPerRotation() { return Math.round(bounded(parameters.TicksPerRotation,6,1,360)); }
   function direction(event) {
@@ -82,8 +94,13 @@
   function press(id) {
     if (!enabled || held !== null) return;
     held = id; center.setAttribute('aria-pressed','true'); send('dialDown'); artwork();
+    if (parameters.VibrateOnPress !== false) vibrate(parameters.PressVibrationMs);
   }
 
+  // A programmatic focus during a drag can inherit keyboard focus styling in a WebView.
+  document.addEventListener('pointerdown',() => rotary.classList.add('pointer'),true);
+  document.addEventListener('keydown',() => rotary.classList.remove('pointer'),true);
+  window.addEventListener('blur',() => rotary.classList.remove('pointer'));
   dial.addEventListener('pointerdown',event => {
     if (!enabled || drag || event.target === center || event.button !== 0) return;
     event.preventDefault(); dial.focus(); dial.setPointerCapture(event.pointerId);
@@ -103,6 +120,7 @@
   for (const name of ['pointerup','pointercancel','lostpointercapture']) dial.addEventListener(name,event => { if (drag?.id === event.pointerId) stopDrag(); });
   dial.addEventListener('wheel',event => {
     if (!enabled || !event.deltaY) return;
+    rotary.classList.add('pointer');
     event.preventDefault(); rotate(event.deltaY < 0 ? 1 : -1);
   },{passive:false});
   dial.addEventListener('keydown',event => {
