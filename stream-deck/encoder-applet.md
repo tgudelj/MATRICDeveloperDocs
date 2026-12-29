@@ -191,6 +191,8 @@ If you use MATRIC 2.9.44 with its bundled rotary applet 1.7, open [rotary applet
 
 ### Built-in host message
 
+With **MATRIC Desktop 2.9.43 or later** and a refreshed client, both encoder applets render their own display without a second parent image or title layer. Titles inside supported layouts remain part of the applet scene; full-frame legacy Knob images retain their existing title suppression. Knob artwork, encoder press/release, rotary gestures and touch areas remain functional. This is a shared renderer update and does not require newer applet packages.
+
 Both built-in encoder applets receive `TOUCHSTRIPUPDATE` from their actual parent. Its payload is `{display, enabled, editor, actionLabel}`. `editor` selects the static editor label and `actionLabel` is the selected plugin/action display text or null. A valid display has `version: 1`, `width: 200`, `height: 100`, the selected `layout`, and at most 32 `items` with keys, types, rectangles and values. An optional `background` contains a prepared image data URL. An initial layout failure can instead supply `message` and an empty item array. `display: null` clears feedback. This is a reserved built-in channel, not a general permission for arbitrary applets to host plugin encoders. Only the two documented built-in encoder IDs receive this routing. See the source for the renderer; ordinary applets should use the [general applet messages](../applets/reference.md#messages-from-matric).
 
 ### Logical device metadata

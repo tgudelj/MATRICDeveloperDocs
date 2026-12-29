@@ -142,6 +142,18 @@ Each state retains its own manifest image, title and supported formatting. Suppl
 
 Runtime feedback uses the existing prepared-image cache and sends the currently selected image to clients. It does not require writing images into a deck's additional resources. Shared limits remain: 4,096 visual contexts, 8,192 cached state slots in total, 64 MiB of prepared images, and an image-work queue of 8,192 entries or 8 MiB of queued source data. Exceeding visual capacity can suppress feedback while input remains available. Existing per-image validation and byte limits also apply.
 
+## Plugin graphics and saved control appearance
+
+Starting with **MATRIC Desktop 2.9.43**, a displayed plugin image replaces the control's saved visual appearance on a refreshed client. Saved text/icons, background colors and images, switch/rotary artwork, borders and shadows do not show beneath or over the plugin image, including while pressed or toggled. Transparent pixels expose the surrounding host surface rather than the saved button background. Inputs and their ordinary press, release, toggle and rotation behavior remain active.
+
+The host displays a plugin-provided title only when it is nonempty and the selected state's `ShowTitle` allows it. A missing/null title releases the plugin title override; it does not restore the saved MATRIC label over an image. An empty title or `ShowTitle: false` suppresses the title. Plugin titles use manifest formatting when supplied, otherwise white Roboto text at 16 logical Stream Deck pixels with centered alignment. Saved MATRIC label fonts, colors and active sizes do not style plugin titles.
+
+When no plugin image is displayed, a nonempty plugin title keeps the saved background and replaces the label. With no image and a null title, the saved label returns unless `ShowTitle` is false. Temporary OK/alert feedback alone does not hide the saved design. An image reset still restores the selected state's manifest image: saved visuals return only if the resulting image is absent, or after the plugin appearance is removed. State changes and recovery snapshots follow the same rules; saved deck settings are never rewritten. The editor continues to preview the saved design.
+
+For **Plugin touch strip + rotary** and **Plugin display + touch encoder**, the applet alone renders its display scene, including the scene's title and images. The parent control adds no separate image or title above the applet. Knob artwork and all input areas continue to work. Display layout titles and full-frame image behavior retain the [encoder applet contract](encoder-applet.md#display-feedback).
+
+Install Desktop 2.9.43 or later and reload the client to receive this shared renderer change. The applet files and IDs are unchanged; replacing an applet alone does not update the renderer. These rules apply to all supported plugin formats and require no plugin-specific settings or changes to `setImage`, `setTitle`, or their payloads.
+
 ## Settings and files
 
 A Property Inspector is the plugin's configuration UI. Keep durable settings in the protocol's settings API; its private browser storage is temporary.

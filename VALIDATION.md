@@ -1,5 +1,13 @@
 # Example validation
 
+## Plugin graphics replace saved visuals in MATRIC 2.9.43
+
+The shared client renderer suppresses saved control painting while a plugin image is displayed, with no saved-label fallback over images. Pixel checks cover transparent images, idle/pressed/toggled controls, custom label decoration and state changes. Real switch and rotary pointer input remains functional. Separate title-only and feedback-only cases preserve native backgrounds, explicit plugin title formatting is independent of the saved label, and clearing graphics restores native appearance without changing the saved design. Editor preview transitions are also covered.
+
+Both built-in encoder applets retain their own scene renderer without a duplicate parent image/title; real center press/release and display removal are checked for each applet ID. No plugin protocol payloads or applet files change. Install Desktop 2.9.43 and reload clients; replacing an applet alone does not update the shared renderer.
+
+The clean Release x64 solution built both frontend bundles. All 123 mandatory editor/browser checks and the native core workflows passed, including real library pointer dragging across 21 control types, move/resize, page cloning, save/reopen, independent Save As, export/reimport, resources and embedded assets. All 73 client tests, 34 Stream Deck/editor checks, 55 native appearance assertions, 242 dispatch assertions and 40 applet catalog checks passed. The synchronized manual was rendered with Microsoft Word and the affected pages inspected. Documentation/package checks, all 12 documentation example browser checks, the strict portal build and all 27 page/download checks passed. These checks cover the shared implementation and controlled plugins; physical client devices and individual third-party plugins still require testing.
+
 ## Stream Deck encoder applets in MATRIC 2.9.42
 
 MATRIC Desktop 2.9.42 keeps the rotary and three-area display controls as separate applets. The rotary applet 1.6 defaults to six ticks per turn; browser tests cover full clockwise and counter-clockwise pointer turns, configurable tick counts and missing settings. Both configured editor previews display the plugin and action names. The new display applet 1.0 uses three equal, invisible and borderless input regions for counter-clockwise, encoder press/release and clockwise events through one saved action.
