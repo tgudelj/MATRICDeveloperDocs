@@ -1,12 +1,14 @@
 # Example validation
 
-## Plugin graphics replace saved visuals in MATRIC 2.9.43
+## Plugin graphics replace saved visuals in MATRIC 2.9.46
 
-The shared client renderer suppresses saved control painting while a plugin image is displayed, with no saved-label fallback over images. Pixel checks cover transparent images, idle/pressed/toggled controls, custom label decoration and state changes. Real switch and rotary pointer input remains functional. Separate title-only and feedback-only cases preserve native backgrounds, explicit plugin title formatting is independent of the saved label, and clearing graphics restores native appearance without changing the saved design. Editor preview transitions are also covered.
+Pixel checks confirm that transparent plugin images reveal the surface behind the control. Saved labels, icons, backgrounds and decorations stay hidden during presses, toggles and plugin state changes. Tests also cover title formatting, title-only updates, temporary feedback, restoring saved visuals and editor previews. Switch and rotary input still work.
 
-Both built-in encoder applets retain their own scene renderer without a duplicate parent image/title; real center press/release and display removal are checked for each applet ID. No plugin protocol payloads or applet files change. Install Desktop 2.9.43 and reload clients; replacing an applet alone does not update the shared renderer.
+Both encoder applets render their own display without a duplicate picture or title. Browser tests exercise centre presses and releases, display removal, artwork, vibration settings and frame retention during image loading. The applet files and protocol payloads are unchanged from 2.9.45. Update Desktop to 2.9.46 and reload the client to get the fix.
 
-The clean Release x64 solution built both frontend bundles. All 123 mandatory editor/browser checks and the native core workflows passed, including real library pointer dragging across 21 control types, move/resize, page cloning, save/reopen, independent Save As, export/reimport, resources and embedded assets. All 73 client tests, 34 Stream Deck/editor checks, 55 native appearance assertions, 242 dispatch assertions and 40 applet catalog checks passed. The synchronized manual was rendered with Microsoft Word and the affected pages inspected. Documentation/package checks, all 12 documentation example browser checks, the strict portal build and all 27 page/download checks passed. These checks cover the shared implementation and controlled plugins; physical client devices and individual third-party plugins still require testing.
+The clean Release x64 build passed all 123 editor and browser workflow checks and the native workflows. These include real pointer drags across 21 control types, moving and resizing, cloning pages, saving and reopening, independent Save As, and export and reimport of the default deck with encoder artwork. All 73 client tests and 41 Stream Deck and applet tests passed. Native checks passed for appearance (55), dispatch (242), protocol (126), execution (93), host events (60), resources (73), the applet catalog (40) and applet inputs (12).
+
+The documentation build passed the package checks, 12 example browser tests, 6 portal browser tests and validation of 27 pages, links and downloads. Both encoder downloads match their bundled sources. These checks used controlled plugins and browser input. They do not certify individual third-party plugins or physical devices.
 
 ## Stream Deck encoder applets in MATRIC 2.9.42
 
